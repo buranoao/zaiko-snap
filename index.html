@@ -3718,7 +3718,12 @@ var HOME_D = "AKfycbz3dM57Tz1QwS5pPAcoT_0elAUomHtyRn8kTY0fqAQq-DgkSFRF8eyjiO9Vgr
     if (!f || f.it.state !== "出品中") return { mode: "lock", why: !f ? "在庫の一覧に見つかりません" : f.it.state === "未出品" ? "出品をやめました（まだ出していない品に戻った）" : "いまは「" + f.it.state + "」" };
     var cur = digits(f.it.price), od = orderFor(f.g, f.it);
     if (od && OPEN_STATES[od.state]) return { mode: "lock", f: f, cur: cur, why: od.kind === "出品取消" ? "出品をやめるお願い中（" + od.state + "）" : "お願い中（" + od.state + "・" + yen(od.price) + "）", k: "ok" };
-    if (m.sent) return { mode: "lock", f: f, cur: cur, why: cur === m.sent.price ? "変えました（" + yen(cur) + "）" : "お願いしました（" + yen(m.sent.price) + "）。パソコンが変えるのを待っています", k: "ok" };
+    if (m.sent && cur === m.sent.price) {   // 変え終わった＝また金額を入れられる形に戻す（2026-12-30 ダンナ「変えたい時にまた変えられるし」）
+      delete m.sent; delete m.uid; delete m.pre; delete m.prevV; delete m.prevPre;
+      m.v = ""; m.last = cur;
+      rvSave();
+    }
+    if (m.sent) return { mode: "lock", f: f, cur: cur, why: "お願いしました（" + yen(m.sent.price) + "）。パソコンが変えるのを待っています", k: "ok" };
     if (m.v === "same") return { mode: "same", f: f, cur: cur };
     var p = Number(m.v) || 0;
     if (!p) return { mode: "none", f: f, cur: cur };
@@ -3932,6 +3937,7 @@ var HOME_D = "AKfycbz3dM57Tz1QwS5pPAcoT_0elAUomHtyRn8kTY0fqAQq-DgkSFRF8eyjiO9Vgr
         k = s.bad ? "bad" : "";
         t = s.bad || (yen(s.cur) + " → " + yen(s.p) + "（" + (s.p < s.cur ? "−" : "＋") + yen(Math.abs(s.p - s.cur)).slice(1) + "円）に変える" + (m.pre ? "・前に決めた金額" : ""));
       } else if (s.mode === "same") t = "今の値段のまま" + (m.pre ? "（前に決めた）" : "");
+      else if (m.last === s.cur) t = "前に変えて、この値段になっています";
       e.stopB.hidden = lock || RV_BUSY || !s.f || !canAsk("出品取消") || !askChans(s.f.it).length || !!askMissing(s.f.it).length;
       var canGo = s.mode === "price" && !s.bad && !RV_BUSY;
       e.go.hidden = !canGo;
@@ -3957,7 +3963,7 @@ var HOME_D = "AKfycbz3dM57Tz1QwS5pPAcoT_0elAUomHtyRn8kTY0fqAQq-DgkSFRF8eyjiO9Vgr
     var t = byId("rv-banner-text");
     t.textContent = "";
     t.appendChild(document.createTextNode("値段の見直し（出品中 " + rv.items.length + "品）"));
-    t.appendChild(el("small", "", c.none ? "まだ決めていない品 " + c.none + "品" + (c.price ? "・変える " + c.price + "品（まだ送っていない）" : "") : c.price ? "変える " + c.price + "品を、まだ送っていません" : "決め終わりました"));
+    t.appendChild(el("small", "", c.price ? "変える " + c.price + "品を、まだ送っていません" : c.lock ? "お願い中 " + c.lock + "品" : "値段を変えたい時は、ここから"));
   }
   function rvSay(kind, parts) {
     if (!kind) { rvMsg.hidden = true; return; }
@@ -3969,7 +3975,7 @@ var HOME_D = "AKfycbz3dM57Tz1QwS5pPAcoT_0elAUomHtyRn8kTY0fqAQq-DgkSFRF8eyjiO9Vgr
     var rv = rvData();
     if (!rv) return;
     if (!RV || RV.mem.name !== rv.name) RV = { mem: rvMem(rv.name) };
-    put(byId("rv-grp"), ["相場との差が", "大きい順", "（" + rv.items.length + "品）"]);
+    put(byId("rv-grp"), ["出品中の品", "（" + rv.items.length + "品）"]);
     rvBuild();
     rvBack();
     rvSay(null);
@@ -4064,7 +4070,13 @@ var HOME_D = "AKfycbz3dM57Tz1QwS5pPAcoT_0elAUomHtyRn8kTY0fqAQq-DgkSFRF8eyjiO9Vgr
       rvUpdate();
       if (stop) rvSay("bad", stop === "not_allowed" ? reason("not_allowed") : stop === "bad_store" ? STORE_MSG : OLD_MSG);
       else if (ng.length) rvSay("bad", [okN + "品は送りました。", "送れなかった品：", ng.join("・") + "。", "電波の良い所で", "もう一度「送る」を", "押してください", "（二重には", "なりません）"]);
-      else rvSay("ok", [okN + "品の", "値段の変更を", "お願いしました。", "パソコンのClaudeが", "まとめて変えます。"]);
+      else {
+        rvData().items.forEach(function (x) { var m = RV.mem.rows[x.label]; if (m && m.v === "same") { m.v = ""; delete m.pre; delete m.prevV; delete m.prevPre; } });
+        RV.mem.rest = false;
+        rvSave();
+        rvUpdate();
+        rvSay("ok", [okN + "品の", "値段の変更を", "お願いしました。", "パソコンのClaudeが", "まとめて変えます。"]);
+      }
     }
     next();
   }
