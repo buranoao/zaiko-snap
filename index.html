@@ -494,6 +494,59 @@
   .orders .o-acts{display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px}
   .orders .o-acts button{min-height:44px; font-size:16px}
   .orders .o-reprice{border:2px solid var(--ink); border-radius:10px; background:var(--sun); color:var(--ink); font-weight:700; padding:8px 18px; box-shadow:2px 2px 0 var(--ink)}
+  /* ---- 値段の見直し（一覧）（2026-12-30 ダンナ「一覧で出してほしい…金額入れられるし、そのままの場合は全部そのままとか押せれば」） ---- */
+  .rvbar{margin:0; background:var(--sun); color:var(--ink); border:3px solid var(--ink); border-radius:16px; box-shadow:var(--shadow); padding:10px 14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px}
+  .rvbar p{margin:0; font-weight:700; font-size:16px; line-height:1.5}
+  .rvbar p small{display:block; font-size:13px; color:var(--muted)}
+  .rvbar button{min-height:46px; border:3px solid var(--ink); border-radius:12px; background:var(--card); color:var(--ink); font-family:var(--pop); font-weight:400; font-size:16px; padding:4px 16px; box-shadow:3px 3px 0 var(--ink)}
+  .rv-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+  .rv-x{flex:none; min-height:44px; border:3px solid var(--ink); border-radius:12px; background:var(--card); color:var(--ink); font-weight:700; font-size:15px; padding:4px 14px; box-shadow:2px 2px 0 var(--ink)}
+  .rv-lead{margin:0; font-size:14px; line-height:1.65; font-weight:700; background:var(--card); border:2px solid var(--ink); border-radius:12px; padding:8px 12px}
+  .rv-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px}
+  .rv-row{background:var(--card); border:3px solid var(--ink); border-radius:16px; padding:10px 12px 12px; display:flex; flex-direction:column; gap:6px; min-width:0}
+  .rv-row[data-mode="price"]{box-shadow:inset 8px 0 0 var(--pink); padding-left:18px}
+  .rv-row[data-mode="same"]{background:#f1f0f4}
+  .rv-row[data-mode="lock"]{background:#f1f0f4; border-style:dashed}
+  .rv-row p{margin:0}
+  .rv-top{display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; font-size:13px; font-weight:700; color:var(--muted)}
+  .rv-no{font-family:var(--pop); font-weight:400; color:var(--ink); font-size:14px}
+  .rv-lab{border:2px solid var(--ink); border-radius:999px; padding:0 8px; background:var(--paper); color:var(--ink); font-family:var(--mono); font-size:13px; line-height:1.7}
+  .rv-name{font-weight:700; font-size:16px; line-height:1.5}
+  .rv-name .ph{max-width:100%; overflow-wrap:anywhere}
+  .rv-facts{display:flex; flex-wrap:wrap; gap:2px 14px; font-size:14px; font-weight:700; line-height:1.6}
+  .rv-facts b{font-family:var(--pop); font-weight:400; font-size:18px}
+  .rv-facts .hot{color:var(--alert)}
+  .rv-facts .dim{color:var(--muted)}
+  .rv-in{display:grid; grid-template-columns:64px minmax(0,1fr) 64px; gap:8px; align-items:stretch}
+  .rv-in .rv-step{font-family:var(--pop); font-weight:400; font-size:17px; background:#ffe0ee; padding:2px 4px; -webkit-user-select:none; user-select:none; touch-action:manipulation}
+  .rv-in .rv-step[data-d^="-"]{background:#d8f1ff}
+  .rv-offs{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px}
+  .rv-offs button{min-height:52px; border:3px solid var(--ink); border-radius:12px; font-weight:700; font-size:13px; line-height:1.25; padding:2px 2px; box-shadow:2px 2px 0 var(--ink); color:var(--ink); background:#fff6d6}
+  .rv-offs button[aria-pressed="true"]{background:var(--pink)}
+  .rv-offs button:active{transform:translate(2px,2px); box-shadow:none}
+  .rv-offs button:disabled{opacity:.45}
+  .rv-offs .rv-same{background:var(--card)}
+  .rv-offs .rv-same[aria-pressed="true"]{background:var(--ink); color:#fff}
+  .rv-px{display:flex; align-items:center; gap:2px; border:3px solid var(--ink); border-radius:12px; background:#fff; padding:0 8px; min-width:0}
+  .rv-px span{font-family:var(--pop); font-size:18px}
+  .rv-px input{width:100%; min-width:0; border:0; background:transparent; font-family:var(--pop); font-size:22px; line-height:1.2; padding:8px 0; color:var(--ink); outline:none}
+  .rv-px input::placeholder{font-family:var(--gothic); font-size:14px; font-weight:700; color:#8a86a0}
+  .rv-px:focus-within{outline:3px solid var(--pink); outline-offset:1px}
+  .rv-in button{min-height:52px; border:3px solid var(--ink); border-radius:12px; font-weight:700; font-size:14px; line-height:1.25; padding:2px 10px; box-shadow:2px 2px 0 var(--ink); color:var(--ink)}
+  .rv-in button:active{transform:translate(2px,2px); box-shadow:none}
+  .rv-in button:disabled, .rv-px input:disabled{opacity:.45}
+  .rv-st{font-size:14px; font-weight:700; line-height:1.55}
+  .rv-st[data-k="bad"]{color:var(--alert)}
+  .rv-st[data-k="ok"]{color:var(--accent)}
+  .rv-link{align-self:flex-start; font-size:14px; font-weight:700; color:var(--ink); text-decoration:underline; text-underline-offset:3px; min-height:32px; display:inline-flex; align-items:center}
+  .rv-acts{grid-template-columns:minmax(0,1fr) minmax(0,1fr); bottom:-22px; padding-bottom:28px}   /* 下の余白の分まで帯を届かせる＝帯の下から次の品がのぞかない */
+  .rv-sum{grid-column:1 / -1; margin:0; font-size:15px; font-weight:700; line-height:1.5; text-align:center}
+  .rv-acts .sh-go{font-size:16px; padding:0 8px}
+  .rv-cf-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px}
+  .rv-cf-list{max-height:42dvh; overflow-y:auto}
+  .rv-cf-list li{background:var(--card); border:2px solid var(--ink); border-radius:12px; padding:8px 10px; font-size:15px; font-weight:700; line-height:1.55}
+  .rv-cf-list .big{font-family:var(--pop); font-weight:400; font-size:19px}
+  .rv-cf-list .warn{display:block; color:var(--alert); font-size:13px}
 </style>
 </head>
 <body>
@@ -512,6 +565,11 @@
     <ul class="rw-list" id="rw-list"></ul>
     <p class="rw-note" id="rw-note"></p>
     <button type="button" class="rw-go" id="rw-go">お願いの一覧を見る</button>
+  </section>
+
+  <section class="rvbar" id="rv-banner" hidden>
+    <p id="rv-banner-text"></p>
+    <button type="button" id="rv-open">一覧を開く</button>
   </section>
 
   <nav class="tabs" id="tabs" aria-label="画面の切り替え" hidden>
@@ -836,6 +894,33 @@
       <button type="button" class="sh-close" id="gp-close">やめる（送りません）</button>
     </div>
     <p class="sh-foot">束の1枚目の写真が、<wbr>在庫の一覧に<wbr>出る写真です。<wbr><span class="ph">ばらした写真は、</span><wbr>長押しで<wbr>重ね直せます。<wbr>「送る」を<wbr>押すまでは<wbr>送りません。</p>
+  </section>
+</div>
+
+<div class="sheet-back" id="rvsheet" hidden>
+  <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="rv-title">
+    <header class="rv-head">
+      <div class="sh-head">
+        <p class="sh-grp" id="rv-grp"></p>
+        <h2 class="sh-what" id="rv-title" tabindex="-1">値段の見直し（一覧）</h2>
+      </div>
+      <button type="button" class="rv-x" id="rv-close">閉じる</button>
+    </header>
+    <p class="rv-lead"><span class="ph">変えたい品だけ、</span><span class="ph">金額を入れてください。</span><span class="ph">空のままの品と</span><span class="ph">「そのまま」の品は、</span><span class="ph">今の値段のままです。</span><span class="ph">入れた金額は</span><span class="ph">閉じても消えません。</span></p>
+    <ul class="rv-list" id="rv-list"></ul>
+    <p class="sh-msg" id="rv-msg" role="status" aria-live="polite" hidden></p>
+    <div class="sh-acts rv-acts" id="rv-acts">
+      <p class="rv-sum" id="rv-sum"></p>
+      <button type="button" class="sh-close" id="rv-rest"><span class="ph">残りは全部</span><span class="ph">そのまま</span></button>
+      <button type="button" class="pick sh-go" id="rv-send">送る</button>
+    </div>
+    <div class="sh-acts rv-acts sh-confirm" id="rv-confirm" hidden>
+      <p class="rv-sum" id="rv-cf-head"></p>
+      <ul class="rv-cf-list" id="rv-cf-list" style="grid-column:1 / -1"></ul>
+      <button type="button" class="sh-close" id="rv-cf-back">戻る</button>
+      <button type="button" class="pick sh-go" id="rv-cf-go">この内容で送る</button>
+    </div>
+    <p class="sh-foot">送ると、<wbr>金額を変えた品だけ<wbr>「値段の変更」の<wbr>お願いになります。<wbr>パソコンのClaudeが<wbr>3つの売り場で<wbr>まとめて変えます。</p>
   </section>
 </div>
 
@@ -2046,7 +2131,7 @@ var HOME_D = "AKfycbz3dM57Tz1QwS5pPAcoT_0elAUomHtyRn8kTY0fqAQq-DgkSFRF8eyjiO9Vgr
     stockBusy = true;
     if (!STOCK) {
       var c = cachedStock();
-      if (c) { STOCK = c; stockCached = true; renderStock(); renderShots(); }   // ★覚えている一覧でも、外した品の写真はすぐ見分けられる（2026-09-23）
+      if (c) { STOCK = c; stockCached = true; renderStock(); renderShots(); rvAfterLoad(); }   // ★覚えている一覧でも、外した品の写真はすぐ見分けられる（2026-09-23）
     }
     if (stockCached) noteCached(["新しいのを", "読んでいます…"]);
     else if (!STOCK) put(stockNote, ["在庫の", "一覧を", "読んでいます…"]);
@@ -2060,6 +2145,7 @@ var HOME_D = "AKfycbz3dM57Tz1QwS5pPAcoT_0elAUomHtyRn8kTY0fqAQq-DgkSFRF8eyjiO9Vgr
       if (STOCK && STOCK.groups) saveStock(STOCK);
       renderStock();
       renderShots();   // ★在庫から外した品の写真の行を出し直す（在庫の一覧が読めてから決まる・2026-09-23）
+      rvAfterLoad();
     }, function (e) {
       stockBusy = false;
       if (e && e.code === "not_allowed") put(stockNote, reason("not_allowed"));
@@ -2391,6 +2477,7 @@ var HOME_D = "AKfycbz3dM57Tz1QwS5pPAcoT_0elAUomHtyRn8kTY0fqAQq-DgkSFRF8eyjiO9Vgr
       renderOrders();
       if (SH) openSheet(SH.g, SH.it, true);   // 開いている値段の画面も、読めた一覧で出し直す
       if (RP) rpSync();   // 値段を直す画面を開いている間に、パソコンが取った・取り消された時は知らせる
+      rvAfterLoad();
     }, function (e) {
       ordersBusy = false;
       ordersErr = (e && e.code) || "network";
@@ -3585,6 +3672,379 @@ var HOME_D = "AKfycbz3dM57Tz1QwS5pPAcoT_0elAUomHtyRn8kTY0fqAQq-DgkSFRF8eyjiO9Vgr
   rpSheet.addEventListener("click", function (e) { if (e.target === rpSheet) closeReprice(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !rpSheet.hidden) closeReprice(); });
   shRp.addEventListener("click", function () { if (SH && SH.order && canReprice(SH.order)) openReprice(SH.order); });
+
+  // ---- 値段の見直し（一覧）（2026-12-30 ダンナ「なんか一覧で出してほしいんだよな。で、一個一個修正できる空欄みたいなのがあって、
+  //      金額入れられるし、そのままの場合は全部そのままとか押せればいいんだけど。」）----
+  //   パソコンが在庫の一覧に review（開いている値段の見直しの帳面＝相場との差が大きい順）を載せた時だけ出す。
+  //   金額を入れた品だけ、今までと同じ「値段変更」のお願いを1品ずつ送る（受け口は直さない・同じ品の二重のお願いは受け口が断る）。
+  //   空のまま・「そのまま」の品は送らない＝今の値段のまま。入れた金額はスマホに覚える（閉じても消えない）。
+  var rvSheet = byId("rvsheet"), rvList = byId("rv-list"), rvSum = byId("rv-sum"), rvMsg = byId("rv-msg");
+  var rvActs = byId("rv-acts"), rvConfirm = byId("rv-confirm"), rvCfList = byId("rv-cf-list"), rvCfHead = byId("rv-cf-head");
+  var rvSendBtn = byId("rv-send"), rvRestBtn = byId("rv-rest"), rvBanner = byId("rv-banner");
+  var RV_KEY = "zaikoSnap.review.v1", RV = null, RVCF = 0, RV_BUSY = false, RV_EL = {};
+  function rvData() { return STOCK && STOCK.review && Array.isArray(STOCK.review.items) && STOCK.review.items.length ? STOCK.review : null; }
+  function rvMem(name) {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(RV_KEY) || "null"); } catch (e) {}
+    return s && s.name === name && s.rows ? s : { name: name, rows: {}, rest: false };
+  }
+  function rvSave() { if (RV) try { localStorage.setItem(RV_KEY, JSON.stringify(RV.mem)); } catch (e) {} }
+  function rvFind(x) {
+    var hit = null;
+    ((STOCK && STOCK.groups) || []).forEach(function (g) {
+      if (hit || (x.group && g.name !== x.group)) return;
+      (g.items || []).forEach(function (it) { if (!hit && it.label === x.label) hit = { g: g, it: it }; });
+    });
+    return hit;
+  }
+  function rvRow(x) {   // 覚えている決め（無ければパソコンの帳面で前に決めた分）
+    var m = RV.mem.rows[x.label];
+    if (!m) {
+      m = RV.mem.rows[x.label] = {};
+      if (x.決めた) { m.v = Number(x.決めた); m.pre = 1; }
+      else if (x.そのまま) { m.v = "same"; m.pre = 1; }
+    }
+    return m;
+  }
+  // 品の様子＝ lock（触れない＋理由）／same／price（新しい値段）／none（まだ）
+  function rvState(x) {
+    var f = rvFind(x), m = rvRow(x);
+    if (!f || f.it.state !== "出品中") return { mode: "lock", why: f ? "いまは「" + (f.it.state === "売れた" ? "売れた" : f.it.state) + "」" : "在庫の一覧に見つかりません" };
+    var cur = digits(f.it.price), od = orderFor(f.g, f.it);
+    if (od && OPEN_STATES[od.state]) return { mode: "lock", f: f, cur: cur, why: "お願い中（" + od.state + "・" + yen(od.price) + "）", k: "ok" };
+    if (m.sent) return { mode: "lock", f: f, cur: cur, why: cur === m.sent.price ? "変えました（" + yen(cur) + "）" : "お願いしました（" + yen(m.sent.price) + "）。パソコンが変えるのを待っています", k: "ok" };
+    if (m.v === "same") return { mode: "same", f: f, cur: cur };
+    var p = Number(m.v) || 0;
+    if (!p) return { mode: "none", f: f, cur: cur };
+    if (p === cur) return { mode: "same", f: f, cur: cur };
+    return { mode: "price", f: f, cur: cur, p: p, bad: p < 300 ? "300円から入れてください" : p > 9999990 ? "金額が大きすぎます" : "" };
+  }
+  function rvOff(cur, n) { return Math.floor(cur * (10 - (n || 1)) / 100) * 10; }   // n割引き・10円未満は切り捨て
+  function rvSet(x, v) {
+    var m = rvRow(x);
+    m.v = v;
+    delete m.pre;
+    delete m.uid;   // 金額を変えた＝新しい受付番号で送る
+    rvSave();
+    rvUpdate(x.label);
+  }
+  function rvCounts() {
+    var c = { price: 0, same: 0, none: 0, lock: 0, bad: 0 };
+    rvData().items.forEach(function (x) { var s = rvState(x); c[s.mode] += 1; if (s.bad) c.bad += 1; });
+    return c;
+  }
+  function rvRefBits(x) {
+    var src = String(x.出どころ || "");
+    if (!x.相場) return "相場なし";
+    return "相場 " + yen(x.相場) + "（" + (src.indexOf("売れた") !== -1 ? "売れた" + (x.件数 || 0) + "件" : src.indexOf("目安") !== -1 ? "目安" : (x.件数 || 0) + "件") + "）";
+  }
+  function rvBuild() {
+    var rv = rvData();
+    rvList.textContent = "";
+    RV_EL = {};
+    rv.items.forEach(function (x, i) {
+      var li = el("li", "rv-row"), top = el("p", "rv-top");
+      top.appendChild(el("span", "rv-no", String(i + 1)));
+      top.appendChild(el("span", "rv-lab", x.label));
+      top.appendChild(el("span", "", x.group || ""));
+      li.appendChild(top);
+      li.appendChild(segs(el("p", "rv-name"), x.name || x.label));
+      var facts = el("p", "rv-facts"), now = el("span", ""), nowB = el("b", "");
+      now.appendChild(document.createTextNode("いま "));
+      now.appendChild(nowB);
+      facts.appendChild(now);
+      facts.appendChild(el("span", "", rvRefBits(x)));
+      facts.appendChild(el("span", "", "いいね " + (x.いいね || 0)));
+      var hot = el("span", "hot", "");
+      facts.appendChild(hot);
+      if (x.日数 != null) facts.appendChild(el("span", "dim", "値段を決めて" + x.日数 + "日"));
+      li.appendChild(facts);
+      var row = el("div", "rv-in"), lab = el("label", "rv-px"), inp = document.createElement("input");
+      lab.appendChild(el("span", "", "¥"));
+      inp.type = "text";
+      inp.inputMode = "numeric";
+      inp.autocomplete = "off";
+      inp.setAttribute("enterkeyhint", "next");
+      inp.setAttribute("aria-label", x.label + " の新しい値段（円）");
+      lab.appendChild(inp);
+      var minus = el("button", "rv-step", "−10"), plus = el("button", "rv-step", "＋10");
+      minus.type = plus.type = "button";
+      minus.setAttribute("data-d", "-10");
+      plus.setAttribute("data-d", "10");
+      minus.setAttribute("aria-label", "10円下げる（押しっぱなしで続けて下がる）");
+      plus.setAttribute("aria-label", "10円上げる（押しっぱなしで続けて上がる）");
+      row.appendChild(minus);
+      row.appendChild(lab);
+      row.appendChild(plus);
+      li.appendChild(row);
+      var offsBox = el("div", "rv-offs"), offs = [];
+      [1, 2, 3].forEach(function (n) {
+        var b = el("button", "rv-off", "");
+        b.type = "button";
+        b.setAttribute("data-r", String(n));
+        offs.push(b);
+        offsBox.appendChild(b);
+      });
+      var same = el("button", "rv-same", "そのまま");
+      same.type = "button";
+      offsBox.appendChild(same);
+      li.appendChild(offsBox);
+      var st = el("p", "rv-st", "");
+      li.appendChild(st);
+      if (/^https:\/\//.test(String(x.url || ""))) {
+        var a = el("a", "rv-link", "売り場のページを見る");
+        a.href = x.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        li.appendChild(a);
+      }
+      RV_EL[x.label] = { li: li, inp: inp, offs: offs, same: same, minus: minus, plus: plus, st: st, nowB: nowB, hot: hot, x: x };
+      inp.addEventListener("input", function () {
+        var v = String(inp.value).replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/[^\d]/g, "").slice(0, 7);
+        if (v !== inp.value) inp.value = v;
+        var m = rvRow(x);
+        m.v = v ? Number(v) : "";
+        delete m.pre;
+        delete m.uid;   // 金額を変えた＝新しい受付番号で送る
+        rvSave();
+        rvUpdate(x.label);
+      });
+      inp.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter") return;
+        e.preventDefault();
+        var all = rvData().items, k = all.indexOf(x);
+        for (var j = k + 1; j < all.length; j++) { var n = RV_EL[all[j].label]; if (n && !n.inp.disabled) { n.inp.focus(); n.li.scrollIntoView({ block: "center", behavior: "smooth" }); return; } }
+        inp.blur();
+      });
+      offs.forEach(function (b) {
+        b.addEventListener("click", function () {
+          var s = rvState(x);
+          if (s.mode === "lock") return;
+          rvSet(x, rvOff(s.cur, Number(b.getAttribute("data-r"))));
+        });
+      });
+      [minus, plus].forEach(function (b) {   // 1回押し＝指を離した時に10円・押しっぱなし＝0.45秒たってから動き続ける（値段の画面の＋−と同じ作り）
+        var d = Number(b.getAttribute("data-d")), timer = null, rep = null, held = false;
+        function stop() { if (timer) clearTimeout(timer); if (rep) clearInterval(rep); timer = null; rep = null; }
+        function step() {
+          var s = rvState(x);
+          if (s.mode === "lock") return stop();
+          var base = s.mode === "price" ? s.p : s.cur;
+          rvSet(x, Math.max(300, Math.min(9999990, base + d)));
+        }
+        b.addEventListener("pointerdown", function () {
+          if (b.disabled) return;
+          held = false;
+          stop();
+          timer = setTimeout(function () { held = true; step(); rep = setInterval(step, 90); }, 450);
+        });
+        ["pointerup", "pointerleave", "pointercancel"].forEach(function (t) { b.addEventListener(t, stop); });
+        b.addEventListener("click", function () { if (held) { held = false; return; } step(); });
+        b.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      });
+      same.addEventListener("click", function () {
+        var s = rvState(x);
+        if (s.mode === "lock") return;
+        var m = rvRow(x);
+        m.v = s.mode === "same" ? "" : "same";   // もう一度押すと「まだ」に戻る
+        delete m.pre;
+        delete m.uid;
+        rvSave();
+        rvUpdate(x.label);
+      });
+      rvList.appendChild(li);
+    });
+    rvUpdate();
+  }
+  function rvUpdate(only) {
+    var rv = rvData();
+    if (!rv || !RV) return;
+    rv.items.forEach(function (x) {
+      if (only && x.label !== only) return;
+      var e = RV_EL[x.label];
+      if (!e) return;
+      var s = rvState(x), m = rvRow(x), lock = s.mode === "lock";
+      e.li.setAttribute("data-mode", s.mode === "none" ? "none" : s.mode);
+      e.nowB.textContent = s.cur ? yen(s.cur) : "–";
+      e.hot.textContent = s.cur && x.相場 && s.cur > x.相場 ? "相場より高い" : "";
+      e.offs.forEach(function (b) {
+        var n = Number(b.getAttribute("data-r")), v = s.cur ? rvOff(s.cur, n) : 0;
+        b.textContent = "";
+        b.appendChild(document.createTextNode(n + "割引き"));
+        b.appendChild(el("br", ""));
+        b.appendChild(document.createTextNode(v ? yen(v) : "–"));
+        b.disabled = lock || !v || v < 300;
+        b.setAttribute("aria-pressed", String(s.mode === "price" && s.p === v));
+      });
+      e.minus.disabled = e.plus.disabled = lock;
+      e.same.disabled = lock;
+      e.inp.disabled = lock;
+      e.same.setAttribute("aria-pressed", String(s.mode === "same"));
+      var want = s.mode === "price" ? String(s.p) : (typeof m.v === "number" && m.v ? String(m.v) : "");
+      if (document.activeElement !== e.inp && e.inp.value !== want) e.inp.value = want;
+      e.inp.placeholder = s.mode === "same" ? "そのまま" : "新しい値段";
+      var k = "", t = "";
+      if (lock) { t = s.why; k = s.k || ""; }
+      else if (s.mode === "price") {
+        k = s.bad ? "bad" : "";
+        t = s.bad || (yen(s.cur) + " → " + yen(s.p) + "（" + (s.p < s.cur ? "−" : "＋") + yen(Math.abs(s.p - s.cur)).slice(1) + "円）に変える" + (m.pre ? "・前に決めた金額" : ""));
+      } else if (s.mode === "same") t = "今の値段のまま" + (m.pre ? "（前に決めた）" : "");
+      e.st.textContent = t;
+      e.st.hidden = !t;
+      if (k) e.st.setAttribute("data-k", k); else e.st.removeAttribute("data-k");
+    });
+    var c = rvCounts();
+    put(rvSum, ["変える " + c.price + "品", "・そのまま " + c.same + "品", "・まだ " + c.none + "品"].concat(c.lock ? ["・お願い済みなど " + c.lock + "品"] : []));
+    rvRestBtn.disabled = RV_BUSY || !c.none;
+    rvSendBtn.disabled = RV_BUSY;
+    rvSendBtn.textContent = RV_BUSY ? "送っています…" : c.price ? "送る（" + c.price + "品）" : "送る";
+    renderReviewBar();
+  }
+  function renderReviewBar() {
+    var rv = rvData();
+    if (!rv || !CFG) { rvBanner.hidden = true; return; }
+    if (!RV || RV.mem.name !== rv.name) RV = { mem: rvMem(rv.name) };
+    var c = rvCounts();
+    rvBanner.hidden = false;
+    var t = byId("rv-banner-text");
+    t.textContent = "";
+    t.appendChild(document.createTextNode("値段の見直し（出品中 " + rv.items.length + "品）"));
+    t.appendChild(el("small", "", c.none ? "まだ決めていない品 " + c.none + "品" + (c.price ? "・変える " + c.price + "品（まだ送っていない）" : "") : c.price ? "変える " + c.price + "品を、まだ送っていません" : "決め終わりました"));
+  }
+  function rvSay(kind, parts) {
+    if (!kind) { rvMsg.hidden = true; return; }
+    rvMsg.setAttribute("data-kind", kind);
+    put(rvMsg, parts);
+    rvMsg.hidden = false;
+  }
+  function openReview() {
+    var rv = rvData();
+    if (!rv) return;
+    if (!RV || RV.mem.name !== rv.name) RV = { mem: rvMem(rv.name) };
+    put(byId("rv-grp"), ["相場との差が", "大きい順", "（" + rv.items.length + "品）"]);
+    rvBuild();
+    rvBack();
+    rvSay(null);
+    rvSheet.hidden = false;
+    document.body.classList.add("sheet-open");
+    rvSheet.querySelector(".sheet").scrollTop = 0;
+    if (!ordersFresh) loadOrders();
+  }
+  function closeReview() {
+    if (RV_BUSY) return;
+    rvSheet.hidden = true;
+    document.body.classList.remove("sheet-open");
+    RVCF = 0;
+    renderReviewBar();
+  }
+  function rvBack() { RVCF = 0; rvConfirm.hidden = true; rvActs.hidden = false; }
+  function rvChanges() {
+    return rvData().items.map(function (x) { return { x: x, s: rvState(x) }; }).filter(function (r) { return r.s.mode === "price"; });
+  }
+  function rvShowConfirm() {
+    if (RV_BUSY) return;
+    var ch = rvChanges(), c = rvCounts();
+    var bad = ch.filter(function (r) { return r.s.bad; })[0];
+    if (bad) {
+      rvSay("bad", [bad.x.label + " の金額：", bad.s.bad]);
+      RV_EL[bad.x.label].li.scrollIntoView({ block: "center", behavior: "smooth" });
+      return;
+    }
+    if (!ch.length) { rvSay("ok", ["値段を変える品は", "ありません。", "全部", "今の値段のままです", "（送る物はありません）。"]); return; }
+    if (!ordersFresh) { rvSay("bad", ["お願いの状況を", "確かめています。", "少し待ってから", "もう一度", "押してください"]); loadOrders(); return; }
+    rvSay(null);
+    rvCfList.textContent = "";
+    ch.forEach(function (r) {
+      var li = el("li", "");
+      li.appendChild(el("span", "", r.x.label + "　"));
+      segs(li, r.x.name || "");
+      li.appendChild(el("br", ""));
+      li.appendChild(document.createTextNode(yen(r.s.cur) + " → "));
+      li.appendChild(el("span", "big", yen(r.s.p)));
+      if (r.s.p < r.s.cur * 0.5 || r.s.p > r.s.cur * 1.5) li.appendChild(el("span", "warn", "大きく変わります（いまの" + (r.s.p < r.s.cur ? "半分より下" : "1.5倍より上") + "）"));
+      rvCfList.appendChild(li);
+    });
+    put(rvCfHead, [ch.length + "品の値段を変えます。", "そのまま " + c.same + "品・", "まだ " + c.none + "品は", "今の値段のまま。"]);
+    RVCF = Date.now();
+    rvActs.hidden = true;
+    rvConfirm.hidden = false;
+    rvConfirm.scrollIntoView({ block: "end" });
+  }
+  function rvChans(it) {
+    var where = String(it.where || "");
+    return chansOf().filter(function (c) { return where.indexOf(c.name) !== -1 || where.indexOf(c.label) !== -1; }).map(function (c) { return c.name; });
+  }
+  function rvSendAll() {
+    var ch = rvChanges(), rv = rvData();
+    if (!ch.length || RV_BUSY) return;
+    RV_BUSY = true;
+    rvBack();
+    rvUpdate();
+    var okN = 0, ng = [], stop = null, i = 0;
+    function next() {
+      if (stop || i >= ch.length) return finish();
+      var r = ch[i++], x = r.x, f = r.s.f, m = rvRow(x), chans = rvChans(f.it);
+      rvSay("ok", ["送っています", i + " / " + ch.length]);
+      if (!chans.length) { ng.push(x.label + "（出品先が分からない）"); return next(); }
+      m.uid = m.uid || newUid();   // 届かなかった時にもう一度押しても、同じ受付番号＝二重にならない
+      rvSave();
+      var order = { uid: m.uid, kind: "値段変更", group: f.g.name, label: f.it.label, what: f.it.what, price: r.s.p, was: String(f.it.price || ""),
+                    channels: chans, memo: "値段の見直し（一覧・" + rv.name + "）" + (RV.mem.rest ? "・残りはそのまま" : "") };
+      api("order", { order: order }, 20000, 3).then(function (j) {
+        var got = j.order || order;
+        ORDERS = (ORDERS || []).filter(function (o) { return o.uid !== got.uid; }).concat([got]);
+        m.sent = { price: r.s.p, at: Date.now(), uid: m.uid };
+        rvSave();
+        okN += 1;
+        rvUpdate(x.label);
+        next();
+      }, function (e) {
+        var c = e && e.code;
+        if (c === "already") { ng.push(x.label + "（もうお願い中）"); ordersFresh = false; }
+        else if (c === "old_server" || c === "not_allowed" || c === "bad_store") { stop = c; ng.push(x.label); }
+        else ng.push(x.label + (c === "bad_price" ? "（金額を受け付けられない）" : "（届かなかった）"));
+        next();
+      });
+    }
+    function finish() {
+      RV_BUSY = false;
+      saveOrders();
+      renderStock();
+      renderOrders();
+      if (!ordersFresh) loadOrders();
+      rvUpdate();
+      if (stop) rvSay("bad", stop === "not_allowed" ? reason("not_allowed") : stop === "bad_store" ? STORE_MSG : OLD_MSG);
+      else if (ng.length) rvSay("bad", [okN + "品は送りました。", "送れなかった品：", ng.join("・") + "。", "電波の良い所で", "もう一度「送る」を", "押してください", "（二重には", "なりません）"]);
+      else rvSay("ok", [okN + "品の", "値段の変更を", "お願いしました。", "パソコンのClaudeが", "まとめて変えます。"]);
+    }
+    next();
+  }
+  function rvAfterLoad() {   // 在庫・お願いの一覧を読んだ後＝開いていれば出し直す（打っている欄は書き換えない）
+    if (RV_BUSY) return;
+    var rv = rvData();
+    if (rvSheet.hidden) { renderReviewBar(); return; }
+    if (!rv) { closeReview(); return; }
+    if (!RV || RV.mem.name !== rv.name) { RV = { mem: rvMem(rv.name) }; rvBuild(); }
+    else rvUpdate();
+  }
+  byId("rv-open").addEventListener("click", openReview);
+  byId("rv-close").addEventListener("click", closeReview);
+  rvSheet.addEventListener("click", function (e) { if (e.target === rvSheet) closeReview(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !rvSheet.hidden) closeReview(); });
+  rvRestBtn.addEventListener("click", function () {
+    if (RV_BUSY) return;
+    rvData().items.forEach(function (x) { if (rvState(x).mode === "none") { var m = rvRow(x); m.v = "same"; delete m.pre; } });
+    RV.mem.rest = true;
+    rvSave();
+    rvUpdate();
+    rvSay("ok", ["まだの品を", "全部「そのまま」に", "しました。", "変える品があれば", "「送る」を", "押してください"]);
+  });
+  rvSendBtn.addEventListener("click", rvShowConfirm);
+  byId("rv-cf-back").addEventListener("click", rvBack);
+  byId("rv-cf-go").addEventListener("click", function () {
+    if (!RVCF || Date.now() - RVCF < 600) return;   // 続けて2回押した（ダブルタップ）だけでは送らない
+    rvSendAll();
+  });
 
   tabHome.addEventListener("click", function () { showTab("home"); });
   tabSend.addEventListener("click", function () { showTab("send"); });
