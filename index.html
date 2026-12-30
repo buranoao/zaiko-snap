@@ -538,6 +538,9 @@
   .rv-st{font-size:14px; font-weight:700; line-height:1.55}
   .rv-st[data-k="bad"]{color:var(--alert)}
   .rv-st[data-k="ok"]{color:var(--accent)}
+  .rv-go{align-self:stretch; min-height:48px; border:3px solid var(--ink); border-radius:12px; background:var(--sun); color:var(--ink); font-family:var(--pop); font-weight:400; font-size:16px; line-height:1.3; padding:4px 10px; box-shadow:3px 3px 0 var(--ink)}
+  .rv-go[data-arm]{background:var(--pink)}
+  .rv-go:active{transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink)}
   .rv-link{align-self:flex-start; font-size:14px; font-weight:700; color:var(--ink); text-decoration:underline; text-underline-offset:3px; min-height:32px; display:inline-flex; align-items:center}
   .rv-acts{grid-template-columns:minmax(0,1fr) minmax(0,1fr); bottom:-22px; padding-bottom:28px}   /* 下の余白の分まで帯を届かせる＝帯の下から次の品がのぞかない */
   .rv-sum{grid-column:1 / -1; margin:0; font-size:15px; font-weight:700; line-height:1.5; text-align:center}
@@ -3791,6 +3794,9 @@ var HOME_D = "AKfycbz3dM57Tz1QwS5pPAcoT_0elAUomHtyRn8kTY0fqAQq-DgkSFRF8eyjiO9Vgr
       li.appendChild(offsBox);
       var st = el("p", "rv-st", "");
       li.appendChild(st);
+      var go = el("button", "rv-go", "");
+      go.type = "button";
+      li.appendChild(go);
       if (/^https:\/\//.test(String(x.url || ""))) {
         var a = el("a", "rv-link", "売り場のページを見る");
         a.href = x.url;
@@ -3798,7 +3804,7 @@ var HOME_D = "AKfycbz3dM57Tz1QwS5pPAcoT_0elAUomHtyRn8kTY0fqAQq-DgkSFRF8eyjiO9Vgr
         a.rel = "noopener";
         li.appendChild(a);
       }
-      RV_EL[x.label] = { li: li, inp: inp, offs: offs, same: same, minus: minus, plus: plus, st: st, nowB: nowB, hot: hot, x: x };
+      RV_EL[x.label] = { li: li, go: go, inp: inp, offs: offs, same: same, minus: minus, plus: plus, st: st, nowB: nowB, hot: hot, x: x };
       inp.addEventListener("input", function () {
         var v = String(inp.value).replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/[^\d]/g, "").slice(0, 7);
         if (v !== inp.value) inp.value = v;
@@ -3846,11 +3852,37 @@ var HOME_D = "AKfycbz3dM57Tz1QwS5pPAcoT_0elAUomHtyRn8kTY0fqAQq-DgkSFRF8eyjiO9Vgr
         var s = rvState(x);
         if (s.mode === "lock") return;
         var m = rvRow(x);
-        m.v = s.mode === "same" ? "" : "same";   // もう一度押すと「まだ」に戻る
-        delete m.pre;
+        if (s.mode === "same" && m.v === "same") {
+          // もう一度押す＝押す前の金額に戻す（2026-12-30 ダンナ「そのまま押して、もう一回押し直すと金額が戻らない」）
+          m.v = m.prevV != null ? m.prevV : "";
+          if (m.prevPre) m.pre = 1; else delete m.pre;
+          delete m.prevV;
+          delete m.prevPre;
+        } else if (s.mode === "same") {
+          m.v = "";   // 今と同じ金額を打っていた＝空に戻す
+          delete m.pre;
+        } else {
+          if (typeof m.v === "number" && m.v) { m.prevV = m.v; m.prevPre = m.pre ? 1 : 0; } else { delete m.prevV; delete m.prevPre; }
+          m.v = "same";
+          delete m.pre;
+        }
         delete m.uid;
         rvSave();
         rvUpdate(x.label);
+      });
+      go.addEventListener("click", function () {   // この品だけ送る（2026-12-30 ダンナ「一個一個リクエストボタンみたいなの欲しい」）＝2回押しで送る
+        if (RV_BUSY) return;
+        var s = rvState(x);
+        if (s.mode !== "price" || s.bad) return;
+        var t = Date.now(), armed = Number(go.getAttribute("data-arm") || 0);
+        if (armed && t - armed > 600 && t - armed < 6000) {
+          go.removeAttribute("data-arm");
+          rvSendList([{ x: x, s: s }]);
+          return;
+        }
+        go.setAttribute("data-arm", String(t));
+        go.textContent = "もう一度押すと " + yen(s.p) + " で送ります";
+        setTimeout(function () { if (go.getAttribute("data-arm") === String(t)) { go.removeAttribute("data-arm"); rvUpdate(x.label); } }, 6000);
       });
       rvList.appendChild(li);
     });
@@ -3889,6 +3921,10 @@ var HOME_D = "AKfycbz3dM57Tz1QwS5pPAcoT_0elAUomHtyRn8kTY0fqAQq-DgkSFRF8eyjiO9Vgr
         k = s.bad ? "bad" : "";
         t = s.bad || (yen(s.cur) + " → " + yen(s.p) + "（" + (s.p < s.cur ? "−" : "＋") + yen(Math.abs(s.p - s.cur)).slice(1) + "円）に変える" + (m.pre ? "・前に決めた金額" : ""));
       } else if (s.mode === "same") t = "今の値段のまま" + (m.pre ? "（前に決めた）" : "");
+      var canGo = s.mode === "price" && !s.bad && !RV_BUSY;
+      e.go.hidden = !canGo;
+      if (canGo && !e.go.getAttribute("data-arm")) e.go.textContent = "この品だけ送る（" + yen(s.p) + "）";
+      if (!canGo) e.go.removeAttribute("data-arm");
       e.st.textContent = t;
       e.st.hidden = !t;
       if (k) e.st.setAttribute("data-k", k); else e.st.removeAttribute("data-k");
@@ -3974,8 +4010,9 @@ var HOME_D = "AKfycbz3dM57Tz1QwS5pPAcoT_0elAUomHtyRn8kTY0fqAQq-DgkSFRF8eyjiO9Vgr
     var where = String(it.where || "");
     return chansOf().filter(function (c) { return where.indexOf(c.name) !== -1 || where.indexOf(c.label) !== -1; }).map(function (c) { return c.name; });
   }
-  function rvSendAll() {
-    var ch = rvChanges(), rv = rvData();
+  function rvSendAll() { rvSendList(rvChanges()); }
+  function rvSendList(ch) {
+    var rv = rvData();
     if (!ch.length || RV_BUSY) return;
     RV_BUSY = true;
     rvBack();
